@@ -1,5 +1,8 @@
 import os
+from pathlib import Path
+
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 import pandas as pd
 from pypdf import PdfReader
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -12,12 +15,18 @@ st.write("Your AI-powered job search and career preparation assistant.")
 
 # Read the key from Streamlit Secrets (cloud) or environment (local).
 try:
-    api_key = st.secrets["GOOGLE_API_KEY"]
-except Exception:
-    api_key = os.getenv("GOOGLE_API_KEY")
+    api_key = st.secrets.get("GOOGLE_API_KEY")
+except StreamlitSecretNotFoundError:
+    api_key = None
+
+api_key = api_key or os.getenv("GOOGLE_API_KEY")
 
 if not api_key:
-    st.error("Gemini API key is not configured.")
+    st.error(
+        "Gemini API key is not configured. Add GOOGLE_API_KEY to your "
+        "Streamlit Community Cloud app Secrets, or to .streamlit/secrets.toml "
+        "for local development."
+    )
     st.stop()
 
 
@@ -29,7 +38,7 @@ def build_agent(key):
         temperature=0
     )
 
-    job_df = pd.read_csv("jobs.csv")
+    job_df = pd.read_csv(Path(__file__).resolve().parent / "jobs.csv")
 
     @tool
     def analyze_resume(resume: str) -> str:
