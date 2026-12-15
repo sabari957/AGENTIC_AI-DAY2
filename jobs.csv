@@ -1,0 +1,8 @@
+job_id,company,role,skills,location,experience
+101,TCS,Data Analyst,"Python, SQL, Excel, Power BI",Chennai,Fresher
+102,Infosys,Python Developer,"Python, SQL, Django",Coimbatore,Fresher
+103,Wipro,ML Intern,"Python, Machine Learning, Pandas",Bangalore,Fresher
+104,Accenture,Business Analyst,"Excel, SQL, Communication",Chennai,Fresher
+105,Zoho,Software Developer,"Python, Java, SQL",Coimbatore,Fresher
+106,Cognizant,Data Scientist,"Python, SQL, Machine Learning",Chennai,Experienced
+107,IBM,AI Engineer,"Python, Deep Learning, Gen AI",Bangalore,Fresher
